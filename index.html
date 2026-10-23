@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цветочный дневник</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            background-color: #fff5f9;
+            color: #503445;
+        }
+
+        header {
+            background-color: #f5b8d0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #503445;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 700;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #d45b91;
+        }
+
+        img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid #efb9d0;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f5b8d0;
+        }
+
+        footer {
+            background-color: #f5b8d0;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer a {
+            color: #503445;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Цветочный дневник</h1>
+        <nav>
+            <a href="#about">О сайте</a>
+            <a href="#flowers">Цветы</a>
+            <a href="#contacts">Контакты</a>
+            <a href="feedback.html">Обратная связь</a>
+            <a href="login.html">Вход</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2>Добро пожаловать!</h2>
+            <p>
+                На этом сайте Вы можете узнать о некоторых цветах, времени их цветения и уходе за ними.
+            </p>
+
+            <img
+                src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900"
+                alt="Цветы">
+        </section>
+
+        <section id="flowers">
+            <h2>Популярные цветы</h2>
+
+            <table>
+                <tr>
+                    <th>Цветок</th>
+                    <th>Период цветения</th>
+                    <th>Особенности ухода</th>
+                </tr>
+                <tr>
+                    <td>Пион</td>
+                    <td>Май — июнь</td>
+                    <td>Солнечное место, умеренный полив</td>
+                </tr>
+                <tr>
+                    <td>Роза</td>
+                    <td>Июнь — сентябрь</td>
+                    <td>Регулярный полив и обрезка</td>
+                </tr>
+                <tr>
+                    <td>Тюльпан</td>
+                    <td>Апрель — май</td>
+                    <td>Хорошее освещение и рыхлая почва</td>
+                </tr>
+                <tr>
+                    <td>Гортензия</td>
+                    <td>Июль — сентябрь</td>
+                    <td>Влажная почва и полутень</td>
+                </tr>
+            </table>
+        </section>
+    </main>
+
+    <footer id="contacts">
+        <p>Контакты: alenahoroseva243@gmail.com</p>
+        <p>© 2026 Цветочный дневник</p>
+    </footer>
+
+</body>
+</html>
