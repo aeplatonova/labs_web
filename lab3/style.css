@@ -1,0 +1,87 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background: #fff6fa;
+    color: #593746;
+    line-height: 1.6;
+    padding-top: 110px;
+}
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: #f6b9d0;
+    z-index: 10;
+}
+.header-inner {
+    max-width: 1000px;
+    height: 100%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+.logo { font-size: 23px; font-weight: bold; }
+nav { display: flex; justify-content: center; gap: 12px; }
+nav a {
+    color: #63334b;
+    text-decoration: none;
+    padding: 6px 16px;
+    border-radius: 18px;
+    transition: background 0.2s;
+}
+nav a:hover { background: #ffe6f0; }
+nav a.selected_menu { background: #a94275; color: white; }
+main {
+    width: min(920px, calc(100% - 32px));
+    margin: 26px auto 42px;
+    flex: 1;
+}
+h1 { color: #a94275; font-size: 29px; line-height: 1.25; }
+h2 { color: #ae547f; font-size: 22px; margin-top: 30px; }
+p { margin: 12px 0; }
+.intro {
+    background: #ffe0ec;
+    padding: 14px 18px;
+    border-radius: 12px;
+}
+ul {
+    background: #fff0f6;
+    border-radius: 12px;
+    padding: 16px 24px 16px 40px;
+}
+li { margin-bottom: 6px; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.photos img {
+    width: 100%;
+    height: 255px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #ffdeeb;
+}
+.hint { font-size: 13px; color: #906a7c; }
+footer {
+    height: 76px;
+    flex-shrink: 0;
+    background: #f6b9d0;
+    text-align: center;
+    font-size: 14px;
+    padding: 9px;
+    line-height: 1.3;
+}
+footer p { margin: 4px; }
+@media (max-width: 560px) {
+    h1 { font-size: 24px; }
+    nav { gap: 2px; }
+    nav a { font-size: 13px; padding: 6px 8px; }
+    .logo { font-size: 20px; }
+    .photos { grid-template-columns: 1fr; }
+}
