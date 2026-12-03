@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Платонова А.Е. Лабораторная № 6</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff4f8;
+            color: #513743;
+        }
+
+        header {
+            background: #f5bad1;
+            padding: 26px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 32px;
+        }
+
+        header p {
+            margin: 0;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .intro, .task {
+            background: white;
+            border: 1px solid #f4d8e3;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .intro h2, .task h2 {
+            margin-top: 0;
+            color: #ad5278;
+        }
+
+        .task p {
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 5px;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #e7b5ca;
+            border-radius: 9px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 14px;
+            padding: 11px 18px;
+            background: #d7739e;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #bc5d86;
+        }
+
+        .result {
+            margin-top: 14px;
+            padding: 12px;
+            background: #fff0f6;
+            border-radius: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            padding: 20px;
+            background: #f5bad1;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Лабораторная работа № 6. Основы JavaScript</h1>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Проверяем JavaScript</h2>
+            <p>На этой странице можно ввести числа и посмотреть, как работают пять функций JavaScript.</p>
+        </section>
+
+        <section class="task">
+            <h2>1. Возведение в степень</h2>
+            <p>Умножаем число x на себя n раз.</p>
+            <form onsubmit="showPow(); return false;">
+                <label for="powX">Число x</label>
+                <input type="number" id="powX" step="any" value="2" required>
+                <label for="powN">Степень n</label>
+                <input type="number" id="powN" min="1" step="1" value="3" required>
+                <button type="submit">Вычислить</button>
+            </form>
+            <div class="result" id="powResult" aria-live="polite">Здесь появится результат.</div>
+        </section>
+
+        <section class="task">
+            <h2>2. Наибольший общий делитель</h2>
+            <p>Находим самое большое число, на которое делятся оба числа без остатка.</p>
+            <form onsubmit="showGcd(); return false;">
+                <label for="gcdA">Число a</label>
+                <input type="number" id="gcdA" min="0" step="1" value="18" required>
+                <label for="gcdB">Число b</label>
+                <input type="number" id="gcdB" min="0" step="1" value="24" required>
+                <button type="submit">Найти НОД</button>
+            </form>
+            <div class="result" id="gcdResult" aria-live="polite">Здесь появится результат.</div>
+        </section>
+
+        <section class="task">
+            <h2>3. Наименьшая цифра</h2>
+            <p>Ищем самую маленькую цифру в числе.</p>
+            <form onsubmit="showMinDigit(); return false;">
+                <label for="digitX">Целое неотрицательное число</label>
+                <input type="number" id="digitX" min="0" step="1" value="5073" required>
+                <button type="submit">Найти цифру</button>
+            </form>
+            <div class="result" id="digitResult" aria-live="polite">Здесь появится результат.</div>
+        </section>
+
+        <section class="task">
+            <h2>4. Склонение слова «запись»</h2>
+            <p>Выбираем правильные слова для количества найденных записей.</p>
+            <form onsubmit="showRecords(); return false;">
+                <label for="recordsN">Количество записей</label>
+                <input type="number" id="recordsN" min="0" step="1" value="21" required>
+                <button type="submit">Показать фразу</button>
+            </form>
+            <div class="result" id="recordsResult" aria-live="polite">Здесь появится результат.</div>
+        </section>
+
+        <section class="task">
+            <h2>5. Числа Фибоначчи</h2>
+            <p>Получаем число последовательности: 0, 1, 1, 2, 3, 5, 8...</p>
+            <form onsubmit="showFibb(); return false;">
+                <label for="fibbN">Номер n (от 0 до 1000)</label>
+                <input type="number" id="fibbN" min="0" max="1000" step="1" value="10" required>
+                <button type="submit">Найти число</button>
+            </form>
+            <div class="result" id="fibbResult" aria-live="polite">Здесь появится результат.</div>
+        </section>
+    </main>
+
+    <footer>Лабораторная работа №6</footer>
+
+    <script>
+        function pow(x, n) {
+            let result = 1;
+            for (let i = 0; i < n; i++) {
+                result = result * x;
+            }
+            return result;
+        }
+
+        function gcd(a, b) {
+            while (b != 0) {
+                let temp = b;
+                b = a % b;
+                a = temp;
+            }
+            return a;
+        }
+
+        function minDigit(x) {
+            let digits = String(x).split("");
+            let min = Number(digits[0]);
+            for (let i = 1; i < digits.length; i++) {
+                if (Number(digits[i]) < min) {
+                    min = Number(digits[i]);
+                }
+            }
+            return min;
+        }
+
+        function pluralizeRecords(n) {
+            let last = n % 10;
+            let lastTwo = n % 100;
+
+            if (lastTwo >= 11 && lastTwo <= 14) {
+                return "В результате выполнения запроса было найдено " + n + " записей";
+            }
+            if (last == 1) {
+                return "В результате выполнения запроса была найдена " + n + " запись";
+            }
+            if (last >= 2 && last <= 4) {
+                return "В результате выполнения запроса были найдены " + n + " записи";
+            }
+            return "В результате выполнения запроса было найдено " + n + " записей";
+        }
+
+        function fibb(n) {
+            let a = 0n;
+            let b = 1n;
+            for (let i = 0; i < n; i++) {
+                let next = a + b;
+                a = b;
+                b = next;
+            }
+            return a;
+        }
+
+        function showPow() {
+            let x = Number(document.getElementById("powX").value);
+            let n = Number(document.getElementById("powN").value);
+            document.getElementById("powResult").textContent = "Результат: " + pow(x, n);
+        }
+
+        function showGcd() {
+            let a = Number(document.getElementById("gcdA").value);
+            let b = Number(document.getElementById("gcdB").value);
+            document.getElementById("gcdResult").textContent = "НОД: " + gcd(a, b);
+        }
+
+        function showMinDigit() {
+            let x = document.getElementById("digitX").value;
+            document.getElementById("digitResult").textContent = "Наименьшая цифра: " + minDigit(x);
+        }
+
+        function showRecords() {
+            let n = Number(document.getElementById("recordsN").value);
+            document.getElementById("recordsResult").textContent = pluralizeRecords(n);
+        }
+
+        function showFibb() {
+            let n = Number(document.getElementById("fibbN").value);
+            document.getElementById("fibbResult").textContent = "Число Фибоначчи: " + fibb(n).toString();
+        }
+    </script>
+</body>
+</html>

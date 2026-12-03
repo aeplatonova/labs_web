@@ -1,0 +1,140 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff4f8;
+    color: #593b4c;
+}
+
+header {
+    background: #f4bbd3;
+    text-align: center;
+    padding: 34px 16px;
+}
+
+h1 {
+    margin: 0;
+    color: #793b5a;
+}
+
+h2 {
+    color: #9e4c78;
+    text-align: center;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+
+.panel {
+    background: white;
+    padding: 24px;
+    border-radius: 18px;
+    margin-bottom: 24px;
+    box-shadow: 0 3px 12px #f1d6e2;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px auto;
+}
+
+th, td {
+    border: 1px solid #eec7d8;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #f6c4da;
+}
+
+tr:nth-child(even) {
+    background: #fff3f8;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.picture {
+    background: #fff2f8;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+}
+
+.picture img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.picture p {
+    font-size: 14px;
+    margin: 8px 0 2px;
+}
+
+.center {
+    text-align: center;
+}
+
+.button, button {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #d775a5;
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover, button:hover {
+    background: #bd5689;
+}
+
+.form-panel {
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 6px;
+}
+
+input, textarea, select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e6b3cb;
+    border-radius: 8px;
+    font: inherit;
+}
+
+form button {
+    margin-top: 20px;
+}
+
+.error {
+    color: #b62852;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #916c80;
+}
+
+@media (max-width: 700px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
